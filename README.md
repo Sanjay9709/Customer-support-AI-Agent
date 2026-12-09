@@ -311,11 +311,11 @@ Through this project, the following concepts were implemented:
 
 ---
 
-# 👨‍💻 Author
+# 👨‍💻 Original Author and Local Maintainer
 
-Ram Prabha
+Original project author: Ram Prabha
 
-AI / Machine Learning Developer
+Windows setup and local configuration: Sanjay9709
 
 ---
 
