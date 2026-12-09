@@ -180,6 +180,13 @@ The system uses an external Large Language Model API to generate natural and con
 
 # ⚙️ Installation and Setup (Windows)
 
+Clone the public repository and enter its folder:
+
+```powershell
+git clone https://github.com/Sanjay9709/Customer-support-AI-Agent.git
+cd Customer-support-AI-Agent
+```
+
 Use Python 3.11 or newer. From the project folder (the folder containing
 `backend`, `frontend`, and this README), open PowerShell:
 
