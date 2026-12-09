@@ -1,3 +1,5 @@
+import os
+
 import streamlit as st
 import requests
 
@@ -12,7 +14,10 @@ st.set_page_config(
 )
 
 # Render Backend URL
-API_URL = "https://customer-support-ai-qidq.onrender.com/chat"
+API_URL = os.getenv(
+    "CUSTOMER_SUPPORT_API_URL",
+    "http://127.0.0.1:8000/chat"
+)
 
 # ----------------------------
 # CUSTOM CSS

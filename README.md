@@ -178,111 +178,60 @@ The system uses an external Large Language Model API to generate natural and con
 ---
 
 
-# ⚙️ Installation and Setup
+# ⚙️ Installation and Setup (Windows)
 
-## 1. Clone Repository
+Use Python 3.11 or newer. From the project folder (the folder containing
+`backend`, `frontend`, and this README), open PowerShell:
 
-```bash
-git clone <your-github-repository-url>
-
-cd Customer-Support-AI-Agent
+```powershell
+python3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r backend\requirements.txt
+python -m pip install -r frontend\requirements.txt
 ```
 
----
+If PowerShell blocks activation, run this in that terminal and activate the
+environment again:
 
-# Backend Setup
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
 
-Navigate to backend:
+## Configure the backend
 
-```bash
+Copy `backend\.env.example` to `backend\.env` and set your own OpenRouter API
+key in that local file. From the project folder, you can copy the example with:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Do not commit or share the key.
+
+Start the backend from the `backend` folder:
+
+```powershell
 cd backend
+..\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload
 ```
 
-Create virtual environment:
+The backend runs at `http://127.0.0.1:8000`; its API docs are at
+`http://127.0.0.1:8000/docs`.
 
-```bash
-python -m venv venv
+## Start the frontend
+
+Open a second PowerShell terminal in the project folder:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m streamlit run frontend\app.py
 ```
 
-Activate environment:
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Create `.env` file:
-
-```
-OPENROUTER_API_KEY=your_api_key_here
-```
-
-Run FastAPI server:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Backend will start at:
-
-```
-http://127.0.0.1:8000
-```
-
-API documentation:
-
-```
-http://127.0.0.1:8000/docs
-```
-
----
-
-# Frontend Setup
-
-Open another terminal.
-
-Navigate to frontend:
-
-```bash
-cd frontend
-```
-
-Create virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate:
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run Streamlit:
-
-```bash
-streamlit run app.py
-```
-
-Frontend will start at:
-
-```
-http://localhost:8501
-```
+Open `http://localhost:8501`. The frontend uses the local backend by default.
+To use a different backend, set `CUSTOMER_SUPPORT_API_URL` to its `/chat`
+endpoint before starting Streamlit.
 
 ---
 
